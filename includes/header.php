@@ -6,9 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/styles.css">
     <title><?= $title; ?><?= $sitename; ?></title>
 </head>
 
@@ -19,9 +17,9 @@
 
             <nav>
                 <ul>
-                    <li><a href="index.php">Startsida</a></li>
-                    <li><a href="bucketlist.php">Bucketlist</a></li>
-                    <li><a href="ai.php">AI-stöd</a></li>
+                    <li ><a href="index.php" class="nav-link">Startsida</a></li>
+                    <li ><a href="bucketlist.php" class="nav-link">Bucketlist</a></li>
+                    <li ><a href="ai.php" class="nav-link">AI-stöd</a></li>
                 </ul>
             </nav>
         </header>
