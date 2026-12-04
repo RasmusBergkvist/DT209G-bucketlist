@@ -2,9 +2,14 @@
 $title = "Bucketlist";
 include("includes/header.php"); ?>
 
+<?php 
+//Kontroll att data har skickats
+
+?>
+
 <h2>Bucketlist</h2>
 
-<form>
+<form method="POST">
     <h3>Lägg till i bucketlist</h3>
 
     <label for="item">Mål eller aktivitet</label>
