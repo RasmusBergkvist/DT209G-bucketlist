@@ -4,7 +4,7 @@ class Bucketlist
 {
     //Propterties
     private mysqli $db;
-    private string $item;
+    private string $name;
     private string $description;
     private int $priority;
 
@@ -23,7 +23,7 @@ class Bucketlist
     {
 
         //SQl-fråga
-        $sql = "SELECT * FROM bucketlist ORDER BY priority ASC, item ASC";
+        $sql = "SELECT * FROM bucketlist ORDER BY priority ASC, name ASC";
         $result = mysqli_query($this->db, $sql);
 
         //Om datan inte kunde hämtas
@@ -34,36 +34,34 @@ class Bucketlist
     }
 
     //Lägga till mål i bucketlist
-    public function addItem(string $item, string $description, int $priority): bool
+    public function addItem(string $name, string $description, int $priority): bool
     {
         //Kontrollera set-metoder
-        if (!$this->setItem($item)) return false;
+        if (!$this->setName($name)) return false;
         if (!$this->setDescription($description)) return false;
         if (!$this->setPrority($priority)) return false;
 
-        //SQL-fråga
-        $sql = "INSERT INTO bucketlist (item, description, priority) VALUES (?, ?, ?)";
-
-        //Skydd mot SQL-injektion
+        //SQL-fråga med skydd mot SQL-injections
+        $sql = "INSERT INTO bucketlist (name, description, priority) VALUES (?, ?, ?)";
         $stmt = mysqli_prepare($this->db, $sql);
 
         //Om SQL-frågan misslyckas
         if(!$stmt) return false;
 
         //Binder klassens egenskaper till frågetecknen i SQL-frågan 
-        mysqli_stmt_bind_param($stmt, "ssi", $this->item, $this->description, $this->priority);
+        mysqli_stmt_bind_param($stmt, "ssi", $this->name, $this->description, $this->priority);
         
         return mysqli_stmt_execute($stmt);
     }
 
     //Set-metoder 
-    public function setItem(string $item): bool
+    public function setName(string $name): bool
     {
         //Kontroll att item har minst två tecken
-        if (mb_strlen($item) < 2) {
+        if (mb_strlen($name) < 2) {
             return false;
         } else {
-            $this->item = $item;
+            $this->name = $name;
             return true;
         }
     }

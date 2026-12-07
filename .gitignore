@@ -3,3 +3,4 @@ includes/config.php
 .idea/
 .DS_Store
 Thumbs.db
+test.php
