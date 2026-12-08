@@ -23,7 +23,7 @@ class Bucketlist
     {
 
         //SQl-fråga
-        $sql = "SELECT * FROM bucketlist ORDER BY priority ASC, name ASC";
+        $sql = "SELECT id, name, description, priority, DATE(created_at) as created_at FROM bucketlist ORDER BY priority ASC, name ASC";
         $result = mysqli_query($this->db, $sql);
 
         //Om datan inte kunde hämtas
@@ -39,7 +39,7 @@ class Bucketlist
         //Kontrollera set-metoder
         if (!$this->setName($name)) return false;
         if (!$this->setDescription($description)) return false;
-        if (!$this->setPrority($priority)) return false;
+        if (!$this->setPriority($priority)) return false;
 
         //SQL-fråga med skydd mot SQL-injections
         $sql = "INSERT INTO bucketlist (name, description, priority) VALUES (?, ?, ?)";
@@ -79,13 +79,13 @@ class Bucketlist
     }
 
 
-    public function setPrority(int $priority): bool
+    public function setPriority(int $priority): bool
     {
         //Kontroll att priority mellan 1 -3
         if ($priority < 1 || $priority > 3) {
             return false;
         } else {
-            $this->priority = $priority;
+            $this->priority = $priority; 
             return true;
         }
     }

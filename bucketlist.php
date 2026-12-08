@@ -2,19 +2,71 @@
 $title = "Bucketlist";
 include("includes/header.php"); ?>
 
-<?php
-//Kontroll att data har skickats
-
-?>
 
 <h2>Bucketlist</h2>
 
 <?php
+//Skapar ny instans
 $bucketlist = new Bucketlist();
 
+//Rensar tidigare värden
+$name = "";
+$description = "";
+$priority = "";
+
+
+//Array till felmeddelande
+$errors = [];
+
+
+if (isset($_POST['name'])) {
+    //Läs in värde från formulär
+    $name = $_POST['name'];
+    $priority = (int)($_POST['priority'] ?? 0);
+    $description = $_POST['description'];
+
+    //Kontrollera input
+    if (!$bucketlist->setName($name)) {
+        array_push($errors, "Mål eller aktivitet måste bestå av  minst 2 tecken.");
+    }
+    if (!$bucketlist->setDescription($description)) {
+        array_push($errors, "Beskrivningen kan max vara 500 tecken.");
+    }
+    if (!$bucketlist->setPriority($priority)) {
+        array_push($errors, "Välj en prioritet (Hög, Medel, Låg)");
+    }
+
+    //Om input valideras korrekt
+    if (empty($errors)) {
+
+        //Anropa metod för att lagra värde
+        if ($bucketlist->addItem($name, $description, $priority)) {
+            echo "<p class='message'>$name har lagts till i bucketlist.</p>";
+
+            //Rensar värden från formulär
+            $name = "";
+            $description = "";
+            $priority = "";
+        } else {
+            echo "<p class='error message'>Fel vid lagring. Försök igen senare. </p>";
+        }
+    } else {
+        //Felmeddelanden
+?>
+        <ul class="error message">
+            <?php
+            foreach ($errors as $error) {
+                echo "<li>" . $error . "</li>";
+            }
+            ?>
+        </ul>
+<?php
+    }
+}
+
+
+//Hämtar datan
 $items = $bucketlist->getItems();
-
-
 ?>
 
 <div class="bucketlist-container">
@@ -22,17 +74,17 @@ $items = $bucketlist->getItems();
         <h3>Lägg till i bucketlist</h3>
 
         <label for="name">Mål eller aktivitet</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" value="<?= $name ?>">
 
         <label for="description">Beskrivning</label>
-        <textarea id="description" name="description"></textarea>
+        <textarea id="description" name="description"><?= $description ?></textarea>
 
         <label for="priority">Prioritet</label>
         <select id="priority" name="priority">
-            <option value="" disabled selected>Välj prioritet</option>
-            <option value="1">Hög</option>
-            <option value="2">Medel</option>
-            <option value="3">Låg</option>
+            <option value="" <?= $priority == '' ? 'selected' : '' ?>>Välj prioritet</option>
+            <option value="1" <?= $priority == '1' ? 'selected' : '' ?>>Hög</option>
+            <option value="2" <?= $priority == '2' ? 'selected' : '' ?>>Medel</option>
+            <option value="3" <?= $priority == '3' ? 'selected' : '' ?>>Låg</option>
         </select>
 
         <button type="submit" class="btn" name="submit">Lägg till</button>
@@ -52,6 +104,7 @@ $items = $bucketlist->getItems();
                     <span>Prio: <?= $item['priority'] ?></span>
                 </div>
                 <p><?= $item['description'] ?></p>
+                <p class="created">Skapad: <?= $item['created_at'] ?></p>
             </article>
         <?php
         }

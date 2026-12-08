@@ -94,19 +94,45 @@ footer p {
 /** 
 * BUCKETLIST 
 */
+
+.message {
+    display: block;
+    width: fit-content;
+    margin: 1.5rem auto;
+    border-radius: 10px;
+    padding: 12px 16px;
+    background-color: rgba(8, 16, 11, 0.2);
+    border: 1px solid rgba(8, 16, 11, 0.2);
+    color: rgb(106, 231, 116)
+}
+
+.error {
+    background-color: rgba(16, 8, 8, 0.2);
+    border: 1px solid rgba(16, 8, 8, 0.4);
+    color: rgb(248, 113, 113)
+}
+
+.error li {
+    padding-block: 4px;
+    margin-left: 12px;
+}
+
+
+
 .bucketlist-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 400px));
-    grid-template-areas: "form my-bucketlist";
     justify-content: center;
+    align-items: start;
     gap: 20px;
 }
+
+
 
 
 /* Formulär: lägg till i bucketlist */
 
 form {
-    grid-area: form;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -177,15 +203,15 @@ textarea {
 .my-bucketlist {
     display: flex;
     flex-direction: column;
-    grid-area: my-bucketlist;
     background-color: rgb(213, 214, 158);
-    padding: 16px 20px;
+    padding: 1rem;
     border-radius: 10px;
+    gap: 12px;
 }
 
 .cards {
-    padding-block: 12px;
     width: 100%;
+    padding-bottom: 12px;
 
 }
 
@@ -209,7 +235,7 @@ textarea {
     font-size: 14px;
     font-weight: 500;
     padding: 4px 8px;
-     background-color: rgb(171, 172, 107);
+    background-color: rgb(171, 172, 107);
     border-radius: 6px;
     white-space: nowrap;
 }
@@ -219,12 +245,16 @@ textarea {
     font-size: 14px;
 }
 
+.created {
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 500;
+}
+
 @media (max-width: 850px) {
     .bucketlist-container {
         grid-template-columns: 1fr;
-        grid-template-areas:
-            "my-bucketlist"
-            "form";
+
     }
 
 
