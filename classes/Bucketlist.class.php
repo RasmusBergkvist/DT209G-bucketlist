@@ -46,12 +46,25 @@ class Bucketlist
         $stmt = mysqli_prepare($this->db, $sql);
 
         //Om SQL-frågan misslyckas
-        if(!$stmt) return false;
+        if (!$stmt) return false;
 
         //Binder klassens egenskaper till frågetecknen i SQL-frågan 
         mysqli_stmt_bind_param($stmt, "ssi", $this->name, $this->description, $this->priority);
-        
+
         return mysqli_stmt_execute($stmt);
+    }
+
+    //Kontroll om det redan finns lagrat
+    public function itemExists(string $name): bool
+    {
+        //SQL-fråga med skydd mot SQL-injection som kontrollerar namnet om det finns lagrat    
+        $sql = "SELECT id FROM bucketlist WHERE name = ? LIMIT 1";
+
+        //Kör frågan och lagrar värde i $results
+        $result =  $this->db->execute_query($sql, [$name]);
+
+        //Om resultatet innehåller en rad så namnet i databasen 
+        return $result->num_rows > 0;
     }
 
     //Set-metoder 
@@ -85,10 +98,27 @@ class Bucketlist
         if ($priority < 1 || $priority > 3) {
             return false;
         } else {
-            $this->priority = $priority; 
+            $this->priority = $priority;
             return true;
         }
     }
+
+
+    //Ta bort från bucketlist
+    public function deleteItem(int $id): bool
+    {
+        //SQL-fråga med skydd mot SQL-injection som kontrollerar namnet om det finns lagrat    
+        $sql = "DELETE FROM bucketlist WHERE id = ?";
+
+        //Skickar SQL-frågan tillsammans med id på raden som ska raderas.
+        $result =  $this->db->execute_query($sql, [$id]);
+
+        //Returnera true SQL-frågan lyckas, annars false
+        return $result;
+    }
+
+
+
 
     //Destructor
     public function __destruct()

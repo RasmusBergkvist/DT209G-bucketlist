@@ -95,6 +95,11 @@ footer p {
 * BUCKETLIST 
 */
 
+.ingress {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
 .message {
     display: block;
     width: fit-content;
@@ -109,10 +114,12 @@ footer p {
 .error {
     background-color: rgba(16, 8, 8, 0.2);
     border: 1px solid rgba(16, 8, 8, 0.4);
-    color: rgb(248, 113, 113)
+    color: rgb(248, 113, 113);
+
 }
 
 .error li {
+    list-style: none;
     padding-block: 4px;
     margin-left: 12px;
 }
@@ -132,7 +139,7 @@ footer p {
 
 /* Formulär: lägg till i bucketlist */
 
-form {
+.add-form {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -145,7 +152,7 @@ form {
 
 
 
-form h3 {
+.add-form h3 {
     color: white;
     text-align: center;
 }
@@ -180,7 +187,7 @@ textarea {
 .btn {
     margin-top: 1rem;
     background-color: rgb(127, 133, 154);
-    padding: 12px 20px;
+    padding: 12px 16px;
     font-size: 1rem;
     color: white;
     border: none;
@@ -206,7 +213,17 @@ textarea {
     background-color: rgb(213, 214, 158);
     padding: 1rem;
     border-radius: 10px;
-    gap: 12px;
+    gap: 1.5rem;
+}
+
+.my-bucketlist h3 {
+    text-align: center;
+}
+
+.bucketlist-text {
+    color: black;
+    font-style: italic;
+    font-weight: 500;
 }
 
 .cards {
@@ -227,9 +244,7 @@ textarea {
 }
 
 
-.cards h4 {
-    font-size: 18px;
-}
+
 
 .cards span {
     font-size: 14px;
@@ -249,6 +264,17 @@ textarea {
     font-size: 12px;
     font-style: italic;
     font-weight: 500;
+}
+
+.delete {
+    width: 100%;
+    background-color: rgb(148, 60, 60);
+    margin-bottom: 6px;
+}
+
+.delete:hover {
+    background-color: rgb(70, 28, 28);
+
 }
 
 @media (max-width: 850px) {
