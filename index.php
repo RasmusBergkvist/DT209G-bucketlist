@@ -4,7 +4,7 @@ include("includes/header.php");
 ?>
 
 
-<img src="images/php.jpg" width="1280" height="853" alt="en person som håller fram bild av PHP-logo som består av en elefant och texten PHP"/>
+<img src="images/php.jpg" width="1280" height="853" loading="lazy" alt="en person som håller fram bild av PHP-logo som består av en elefant och texten PHP"/>
 <div class="page">
     <h2>Om uppgiften</h2>
     <p>Detta är en uppgift i kursen DT209G Webbutveckling för Wordpress där en webbapplikation ska skapas med PHP och objektorienterad programmering. Applikationen ska bestå av en startsida och två undersidor. På en undersida ska man kunna lägga till saker i en bucketlist som lagras i en databas. Man ska även kunna radera sakerna som finns i listan. På den andra undersidan ska det beskrivas vilka AI-stöd som används vid utvecklingen av applikationen. </p>
