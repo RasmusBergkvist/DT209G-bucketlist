@@ -1,6 +1,8 @@
 <?php
 $title = "Bucketlist";
-include("includes/header.php"); ?>
+include("includes/header.php"); 
+
+?>
 
 
 <h2>Bucketlist</h2>

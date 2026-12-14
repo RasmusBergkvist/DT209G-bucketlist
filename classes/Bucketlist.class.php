@@ -59,11 +59,18 @@ class Bucketlist
     {
         //SQL-fråga med skydd mot SQL-injection som kontrollerar namnet om det finns lagrat    
         $sql = "SELECT id FROM bucketlist WHERE name = ? LIMIT 1";
+        $stmt = mysqli_prepare($this->db, $sql);
 
-        //Kör frågan och lagrar värde i $results
-        $result =  $this->db->execute_query($sql, [$name]);
+        if (!$stmt) return false;
 
-        //Om resultatet innehåller en rad så namnet i databasen 
+        //Binder strängen name till frågetecknet i SQL-frågan
+        mysqli_stmt_bind_param($stmt, "s", $name);
+        mysqli_stmt_execute($stmt);
+
+
+        //Hämtar resultat och kolllar om rad finns
+        $result =  mysqli_stmt_get_result($stmt);
+
         return $result->num_rows > 0;
     }
 
@@ -71,7 +78,7 @@ class Bucketlist
     public function setName(string $name): bool
     {
         //Kontroll att item har minst två tecken
-        if (mb_strlen($name) < 2) {
+        if (strlen($name) < 2) {
             return false;
         } else {
             $this->name = $name;
@@ -83,7 +90,7 @@ class Bucketlist
     {
 
         //Kontroll av beskrivning inte är mer än 500 tecken
-        if (mb_strlen($description) > 500) {
+        if (strlen($description) > 500) {
             return false;
         } else {
             $this->description = $description;
@@ -109,12 +116,15 @@ class Bucketlist
     {
         //SQL-fråga med skydd mot SQL-injection som kontrollerar namnet om det finns lagrat    
         $sql = "DELETE FROM bucketlist WHERE id = ?";
+        $stmt = mysqli_prepare($this->db, $sql);
 
-        //Skickar SQL-frågan tillsammans med id på raden som ska raderas.
-        $result =  $this->db->execute_query($sql, [$id]);
+        if (!$stmt) return false;
+
+        //Binder heltalet id till frågetecknet
+        mysqli_stmt_bind_param($stmt, "i", $id);
 
         //Returnera true SQL-frågan lyckas, annars false
-        return $result;
+        return mysqli_stmt_execute($stmt);
     }
 
 

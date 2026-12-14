@@ -2,6 +2,7 @@
 En webbapplikation som är byggd med PHP och MySQLi där mål och aktiviteter kan läggas i en bucketlist och lagras i en databas.
 
 ## URL till applikationen
+https://studenter.miun.se/~rabe2502/writeable/DT209G/bucketlist/
 
 ## Funktioner
 * Mål och aktiviteter: Visas sorterade efter prioritering (1-3) och bokstavsordning.
