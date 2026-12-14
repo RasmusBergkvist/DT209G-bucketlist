@@ -2,7 +2,7 @@
 $title = "AI-stöd";
 include("includes/header.php"); ?>
 
-<img src="images/screen.jpg" width="1280" height="853" loading="lazy" alt="en dataskärm med ett kodprogram."/>
+<img src="images/screen.jpg" width="1280" height="853" loading="lazy" alt="en dataskärm med ett kodprogram.">
 <div class="page">
     <h2>AI</h2>
     <p>Till uppgiften har jag använt mig av AI-verktygen Claude, ChatGPT och GitHub Copilot på olika sätt. Claude och ChatGPT användes till att bolla idéer kring uppgiften samt felsökning genom deras chatt-funktioner. GitHub Copilot användes via Visual Studio Code där jag testade inline suggestions som automatiskt skapar förslag på kod och kommentarer baserat på min kod. </p>
