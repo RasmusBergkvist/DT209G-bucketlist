@@ -1,0 +1,25 @@
+<mxfile host="65bd71144e">
+    <diagram id="6nfvjuy9kNVBoT6g5to7" name="Page-1">
+        <mxGraphModel dx="848" dy="464" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="dRZWJT-gO9PWSRMokfWf-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;b&gt;UML-digram&lt;/b&gt;&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="30" width="160" x="345" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="dRZWJT-gO9PWSRMokfWf-11" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;i&gt;Bucketlist&lt;/i&gt;" vertex="1">
+                    <mxGeometry height="280" width="360" x="245" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="dRZWJT-gO9PWSRMokfWf-12" parent="dRZWJT-gO9PWSRMokfWf-11" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-&amp;nbsp; db: mysqli&lt;div&gt;-&amp;nbsp; name: string&lt;/div&gt;&lt;div&gt;-&amp;nbsp; description: string&lt;/div&gt;&lt;div&gt;-&amp;nbsp; priority: int&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="74" width="360" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="dRZWJT-gO9PWSRMokfWf-13" parent="dRZWJT-gO9PWSRMokfWf-11" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="8" width="360" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="dRZWJT-gO9PWSRMokfWf-14" parent="dRZWJT-gO9PWSRMokfWf-11" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ __construct()&lt;div&gt;+ getItems(): array&lt;/div&gt;&lt;div&gt;+ addItem(name: string, description: string, priority: int): bool&lt;/div&gt;&lt;div&gt;+ itemExists(name: string): bool&lt;/div&gt;&lt;div&gt;+ setName(name: string): bool&lt;/div&gt;&lt;div&gt;+ setDescription(description: string): bool&lt;/div&gt;&lt;div&gt;+ setPriority(priority: int): bool&lt;/div&gt;&lt;div&gt;+ deleteItem(id: int): bool&lt;/div&gt;&lt;div&gt;+ __destruct()&lt;br style=&quot;scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20);&quot;&gt;&lt;div style=&quot;scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20);&quot;&gt;&lt;br style=&quot;scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20);&quot;&gt;&lt;/div&gt;&lt;div style=&quot;scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20);&quot;&gt;&lt;br style=&quot;scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20);&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="172" width="360" y="108" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

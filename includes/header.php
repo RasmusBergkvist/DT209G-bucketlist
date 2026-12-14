@@ -19,7 +19,7 @@
                 <ul>
                     <li ><a href="index.php" class="nav-link">Startsida</a></li>
                     <li ><a href="bucketlist.php" class="nav-link">Bucketlist</a></li>
-                    <li ><a href="ai.php" class="nav-link">AI-stöd</a></li>
+                    <li ><a href="ai.php" class="nav-link">AI</a></li>
                 </ul>
             </nav>
         </header>

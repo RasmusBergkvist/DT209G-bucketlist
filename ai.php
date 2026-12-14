@@ -4,7 +4,7 @@ include("includes/header.php"); ?>
 
 <img src="images/screen.jpg" width="1280" height="853" loading="lazy" alt="en dataskärm med ett kodprogram."/>
 <div class="page">
-    <h2>AI-stöd</h2>
+    <h2>AI</h2>
     <p>Till uppgiften har jag använt mig av AI-verktygen Claude, ChatGPT och GitHub Copilot på olika sätt. Claude och ChatGPT användes till att bolla idéer kring uppgiften samt felsökning genom deras chatt-funktioner. GitHub Copilot användes via Visual Studio Code där jag testade inline suggestions som automatiskt skapar förslag på kod och kommentarer baserat på min kod. </p>
     <p>Att använda AI kan snabba på utvecklingen av applikationer, som exempelvis att kodblock föreslås automatiskt. Däremot är det inte alltid som förslaget passar till övriga kod, vilket kan resultera att den känns spretig och osammanhängande. Det finns även risk att det läggs till saker som inte behövs till applikationen. Därför är det viktigt att granska den föreslagna koden och förstå vad den gör.</p>
     <p>AI-verktygen är ett bra hjälpmedel att hitta nya sätt att koda på och upptäcka ny funktionalitet. Genom att kontrollera med dokumentationen lär man sig snabbt ny funktionalitet till olika programmeringsspråk, som exempelvis PHP.
